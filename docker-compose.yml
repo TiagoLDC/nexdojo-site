@@ -1,0 +1,12 @@
+services:
+  site:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3011:80"
+    # Sem isso o json-file driver cresce sem limite até encher o disco do servidor
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "5"
