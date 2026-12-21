@@ -3,13 +3,7 @@ import { ArrowLeft, ShieldCheck } from 'lucide-react';
 import Navbar from './sections/Navbar';
 import Footer from './sections/Footer';
 import FloatingLayer from './components/FloatingLayer';
-import {
-  COMPANY_CNPJ,
-  COMPANY_LEGAL_NAME,
-  CONTACT_EMAIL,
-  PRIVACY_UPDATED_AT,
-  SYSTEM_URL,
-} from './config';
+import { CONTACT_EMAIL, PRIVACY_UPDATED_AT, SYSTEM_URL } from './config';
 
 const SECTIONS: { id: string; title: string; body: ReactNode }[] = [
   {
@@ -22,12 +16,6 @@ const SECTIONS: { id: string; title: string; body: ReactNode }[] = [
           política explica como tratamos dados pessoais neste site institucional (<strong>nexdojo.com.br</strong>),
           de acordo com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, “LGPD”).
         </p>
-        {(COMPANY_LEGAL_NAME || COMPANY_CNPJ) && (
-          <p>
-            Controlador: <strong>{COMPANY_LEGAL_NAME}</strong>
-            {COMPANY_CNPJ && <> · CNPJ {COMPANY_CNPJ}</>}.
-          </p>
-        )}
         <p>
           Contato para assuntos de privacidade: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
