@@ -21,3 +21,17 @@ export const whatsappUrl = (msg = WHATSAPP_MESSAGE) =>
 
 /** E-mail de contato exibido no rodapé. TODO: confirmar. */
 export const CONTACT_EMAIL = 'contato@nexdojo.com.br';
+
+/** Atributos para abrir o sistema em nova aba, mantendo o site aberto. */
+export const NEW_TAB = { target: '_blank', rel: 'noopener noreferrer' } as const;
+
+/** Página da Política de Privacidade (privacidade.html, servida em /privacidade). */
+export const PRIVACY_URL = '/privacidade';
+
+/**
+ * Dados do controlador na Política de Privacidade (LGPD).
+ * TODO: preencher razão social e CNPJ reais. Vazios = a linha não aparece.
+ */
+export const COMPANY_LEGAL_NAME = '';
+export const COMPANY_CNPJ = '';
+export const PRIVACY_UPDATED_AT = '21 de dezembro de 2026';

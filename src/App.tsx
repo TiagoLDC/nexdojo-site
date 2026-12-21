@@ -10,12 +10,9 @@ import HowItWorks from './sections/HowItWorks';
 import Faq from './sections/Faq';
 import FinalCta from './sections/FinalCta';
 import Footer from './sections/Footer';
-import WhatsAppIcon from './components/WhatsAppIcon';
-import { whatsappUrl } from './config';
+import FloatingLayer from './components/FloatingLayer';
 
 export default function App() {
-  const wa = whatsappUrl();
-
   return (
     <div className="site-bg min-h-screen relative">
       <div className="grain" />
@@ -34,17 +31,7 @@ export default function App() {
       </main>
       <Footer />
 
-      {wa && (
-        <a
-          href={wa}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Falar no WhatsApp"
-          className="fixed bottom-5 right-5 z-50 grid place-items-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-[0_12px_30px_rgba(37,211,102,.4)] hover:scale-105 transition-transform"
-        >
-          <WhatsAppIcon size={28} />
-        </a>
-      )}
+      <FloatingLayer />
     </div>
   );
 }

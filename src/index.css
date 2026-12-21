@@ -258,7 +258,110 @@
   animation: scan 2.8s ease-in-out infinite;
 }
 
+/* ── Botão flutuante do WhatsApp ── */
+.wa-fab {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+}
+.wa-core {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(160deg, #3ae374, #1fae53);
+  box-shadow: 0 12px 30px rgba(37, 211, 102, .45), 0 0 0 1px rgba(255,255,255,.15) inset;
+  animation: wa-blink 2.4s ease-in-out infinite, wa-nudge 6s ease-in-out infinite;
+  transition: transform .2s ease;
+}
+.wa-fab:hover .wa-core { transform: scale(1.08); animation-play-state: paused; }
+/* Ondas que saem do botão */
+.wa-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(37, 211, 102, .55);
+  animation: wa-ping 2.4s cubic-bezier(0, 0, .2, 1) infinite;
+}
+.wa-ring-2 { animation-delay: 1.2s; }
+/* Balão "Fale com a gente!" */
+.wa-tip {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  white-space: nowrap;
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f1a12;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  transform: translateY(-50%);
+  animation: wa-tip 9s ease-in-out infinite;
+  pointer-events: none;
+}
+.wa-tip::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  transform: translateY(-50%) rotate(45deg);
+}
+.wa-fab:hover .wa-tip { animation: none; opacity: 1; }
+@keyframes wa-ping {
+  0% { transform: scale(1); opacity: .7; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+@keyframes wa-blink {
+  0%, 100% { filter: brightness(1); box-shadow: 0 12px 30px rgba(37,211,102,.45), 0 0 0 1px rgba(255,255,255,.15) inset; }
+  50% { filter: brightness(1.18); box-shadow: 0 12px 44px rgba(37,211,102,.85), 0 0 0 1px rgba(255,255,255,.3) inset; }
+}
+@keyframes wa-nudge {
+  0%, 84%, 100% { transform: rotate(0); }
+  87% { transform: rotate(-14deg) scale(1.06); }
+  90% { transform: rotate(12deg) scale(1.06); }
+  93% { transform: rotate(-8deg); }
+  96% { transform: rotate(4deg); }
+}
+@keyframes wa-tip {
+  0%, 30% { opacity: 0; transform: translate(8px, -50%); }
+  36%, 78% { opacity: 1; transform: translate(0, -50%); }
+  84%, 100% { opacity: 0; transform: translate(8px, -50%); }
+}
+
+/* ── Página de texto (Política de Privacidade) ── */
+.prose-legal h2 {
+  font-family: var(--font-brand);
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--color-ink);
+  margin: 44px 0 12px;
+  letter-spacing: -0.01em;
+}
+.prose-legal p, .prose-legal li {
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--color-ink-3);
+}
+.prose-legal p + p { margin-top: 12px; }
+.prose-legal ul { margin: 12px 0; padding-left: 20px; list-style: disc; }
+.prose-legal li { margin: 6px 0; }
+.prose-legal li::marker { color: var(--color-accent-2); }
+.prose-legal strong { color: var(--color-ink-2); font-weight: 700; }
+.prose-legal a { color: var(--color-accent-2); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track, .scan-line { animation: none; }
+  .marquee-track, .scan-line, .wa-core, .wa-ring { animation: none; }
+  .wa-ring { display: none; }
+  .wa-tip { animation: none; opacity: 0; }
   html { scroll-behavior: auto; }
 }

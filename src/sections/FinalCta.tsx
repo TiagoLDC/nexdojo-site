@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import Reveal from '../components/Reveal';
 import WhatsAppIcon from '../components/WhatsAppIcon';
-import { SIGNUP_URL, whatsappUrl } from '../config';
+import { SIGNUP_URL, whatsappUrl, NEW_TAB } from '../config';
 
 export default function FinalCta() {
   const wa = whatsappUrl();
@@ -25,7 +25,7 @@ export default function FinalCta() {
                 professores e dos alunos.
               </p>
               <div className="mt-10 flex flex-col sm:flex-row gap-3 justify-center">
-                <a href={SIGNUP_URL} className="btn-primary !py-4 !px-8 !text-[16px]">
+                <a href={SIGNUP_URL} {...NEW_TAB} className="btn-primary !py-4 !px-8 !text-[16px]">
                   Testar grátis agora <ArrowRight size={18} />
                 </a>
                 {wa && (

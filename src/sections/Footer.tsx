@@ -1,5 +1,5 @@
 import Brand from '../components/Brand';
-import { CONTACT_EMAIL, LOGIN_URL, SIGNUP_URL, whatsappUrl } from '../config';
+import { CONTACT_EMAIL, LOGIN_URL, PRIVACY_URL, SIGNUP_URL, whatsappUrl } from '../config';
 
 export default function Footer() {
   const wa = whatsappUrl();
@@ -19,10 +19,10 @@ export default function Footer() {
           <FooterCol
             title="Produto"
             links={[
-              ['Funcionalidades', '#funcionalidades'],
-              ['Catraca facial', '#catraca'],
-              ['Portal do aluno', '#portal'],
-              ['Como funciona', '#como-funciona'],
+              ['Funcionalidades', '/#funcionalidades'],
+              ['Catraca facial', '/#catraca'],
+              ['Portal do aluno', '/#portal'],
+              ['Como funciona', '/#como-funciona'],
             ]}
           />
           <FooterCol
@@ -30,7 +30,8 @@ export default function Footer() {
             links={[
               ['Criar academia', SIGNUP_URL],
               ['Entrar no sistema', LOGIN_URL],
-              ['Dúvidas frequentes', '#faq'],
+              ['Dúvidas frequentes', '/#faq'],
+              ['Política de Privacidade', PRIVACY_URL],
             ]}
           />
           <FooterCol
@@ -44,7 +45,10 @@ export default function Footer() {
 
         <div className="divider mt-14 mb-7" />
         <div className="flex flex-col sm:flex-row justify-between gap-3 text-[13px] text-ink-4">
-          <span>© {year} NexDojo. Todos os direitos reservados.</span>
+          <span>
+            © {year} NexDojo. Todos os direitos reservados. ·{' '}
+            <a href={PRIVACY_URL} className="hover:text-ink transition-colors">Política de Privacidade</a>
+          </span>
           <span className="font-mono tracking-[0.14em] uppercase text-[11px]">Menos planilha · Mais tatame</span>
         </div>
       </div>

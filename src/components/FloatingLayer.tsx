@@ -1,0 +1,105 @@
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { Cookie } from 'lucide-react';
+import WhatsAppIcon from './WhatsAppIcon';
+import { CONTACT_EMAIL, PRIVACY_URL, whatsappUrl } from '../config';
+
+// Guarda só a data em que o visitante fechou o aviso. Nada é enviado a servidor algum.
+const CONSENT_KEY = 'nexdojo-site:aviso-cookies';
+
+/**
+ * Elementos fixos no canto da tela: aviso de cookies (até o visitante fechar) e
+ * botão do WhatsApp. Ficam juntos porque no celular o botão precisa subir enquanto
+ * o aviso ocupa a parte de baixo da tela.
+ */
+export default function FloatingLayer() {
+  const [showBanner, setShowBanner] = useState(false);
+
+  useEffect(() => {
+    try {
+      if (!localStorage.getItem(CONSENT_KEY)) {
+        const t = setTimeout(() => setShowBanner(true), 900);
+        return () => clearTimeout(t);
+      }
+    } catch {
+      setShowBanner(true); // navegação privada sem localStorage: mostra mesmo assim
+    }
+  }, []);
+
+  const accept = () => {
+    try {
+      localStorage.setItem(CONSENT_KEY, new Date().toISOString());
+    } catch {
+      /* sem localStorage: só fecha nesta visita */
+    }
+    setShowBanner(false);
+  };
+
+  return (
+    <>
+      <AnimatePresence>
+        {showBanner && (
+          <motion.div
+            role="dialog"
+            aria-live="polite"
+            aria-label="Aviso de cookies"
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 40 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed z-[55] bottom-3 inset-x-3 sm:inset-x-auto sm:left-5 sm:bottom-5 sm:max-w-[420px] rounded-2xl border border-white/10 bg-[oklch(0.17_0.022_265/0.94)] backdrop-blur-xl p-5 shadow-[0_20px_60px_rgba(0,0,0,.5)]"
+          >
+            <div className="flex gap-3.5">
+              <span className="icon-chip !w-10 !h-10 shrink-0">
+                <Cookie size={18} />
+              </span>
+              <div>
+                <p className="font-brand text-[15px] font-bold text-ink">Sua privacidade importa</p>
+                <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink-3">
+                  Este site não usa cookies de publicidade nem de rastreamento. Guardamos só esta
+                  escolha no seu navegador. Saiba mais na nossa{' '}
+                  <a href={PRIVACY_URL} className="text-accent-2 font-semibold underline underline-offset-2 hover:text-ink">
+                    Política de Privacidade
+                  </a>
+                  .
+                </p>
+              </div>
+            </div>
+            <div className="mt-4 flex justify-end">
+              <button type="button" onClick={accept} className="btn-primary !py-2.5 !px-6 !text-[14px]">
+                Entendi
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <WhatsAppButton raised={showBanner} />
+    </>
+  );
+}
+
+function WhatsAppButton({ raised }: { raised: boolean }) {
+  const wa = whatsappUrl();
+  // Sem número configurado (src/config.ts), o botão abre o e-mail de contato.
+  const href = wa || `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Quero conhecer o NexDojo')}`;
+
+  return (
+    <a
+      href={href}
+      {...(wa ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      aria-label="Fale com a gente pelo WhatsApp"
+      title="Fale com a gente pelo WhatsApp"
+      className={`wa-fab group fixed right-5 z-50 transition-[bottom] duration-500 ${
+        raised ? 'bottom-[212px] sm:bottom-5' : 'bottom-5'
+      }`}
+    >
+      <span className="wa-ring" />
+      <span className="wa-ring wa-ring-2" />
+      <span className="wa-tip">Fale com a gente!</span>
+      <span className="wa-core">
+        <WhatsAppIcon size={30} />
+      </span>
+    </a>
+  );
+}

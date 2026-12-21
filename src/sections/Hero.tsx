@@ -10,7 +10,7 @@ import {
   ScanFace,
   TrendingUp,
 } from 'lucide-react';
-import { SIGNUP_URL } from '../config';
+import { SIGNUP_URL, NEW_TAB } from '../config';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -63,7 +63,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.24, ease }}
           >
-            <a href={SIGNUP_URL} className="btn-primary !py-4 !px-7 !text-[16px]">
+            <a href={SIGNUP_URL} {...NEW_TAB} className="btn-primary !py-4 !px-7 !text-[16px]">
               Criar minha academia grátis <ArrowRight size={18} />
             </a>
             <a href="#funcionalidades" className="btn-ghost !py-4">

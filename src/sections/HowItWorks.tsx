@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import Reveal from '../components/Reveal';
 import SectionTitle from '../components/SectionTitle';
-import { SIGNUP_URL } from '../config';
+import { SIGNUP_URL, NEW_TAB } from '../config';
 
 const STEPS = [
   {
@@ -52,7 +52,7 @@ export default function HowItWorks() {
         </div>
 
         <Reveal className="mt-14 text-center">
-          <a href={SIGNUP_URL} className="btn-primary !py-4 !px-7 !text-[16px]">
+          <a href={SIGNUP_URL} {...NEW_TAB} className="btn-primary !py-4 !px-7 !text-[16px]">
             Começar agora, é grátis <ArrowRight size={18} />
           </a>
         </Reveal>
