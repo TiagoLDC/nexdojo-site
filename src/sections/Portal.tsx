@@ -13,7 +13,7 @@ const ITEMS = [
 
 export default function Portal() {
   return (
-    <section id="portal" className="relative py-24 lg:py-32">
+    <section id="portal" className="relative overflow-hidden py-16 sm:py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 grid lg:grid-cols-[1fr_1.1fr] gap-16 items-center">
         <Reveal className="order-2 lg:order-1">
           <PhoneMock />
@@ -26,7 +26,8 @@ export default function Portal() {
             title={
               <>
                 Seu aluno também
-                <br />
+                {' '}
+              <br className="hidden sm:inline" />
                 <span className="accent-text">entra no time.</span>
               </>
             }

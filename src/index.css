@@ -29,13 +29,22 @@
     scroll-behavior: smooth;
     scroll-padding-top: 88px;
   }
+  /* "clip" e não "hidden": corta o que vaza para os lados (brilhos, mockups) sem
+     criar um contêiner de rolagem. No iPhone, overflow-x: hidden só no body não
+     impede a página de arrastar na horizontal. */
+  html {
+    overflow-x: clip;
+  }
+  body {
+    overflow-x: hidden; /* Safari < 16, sem suporte a clip */
+    overflow-x: clip;
+  }
   body {
     margin: 0;
     background: var(--color-bg);
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
   }
   ::selection {
     background: rgba(110, 91, 255, 0.45);
@@ -58,6 +67,10 @@
   mix-blend-mode: overlay;
   z-index: 60;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence baseFrequency='1.4' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.7 0 0 0 0 0.7 0 0 0 0 0.95 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+/* Granulado em tela cheia com mix-blend-mode pesa na rolagem do celular e quase não aparece. */
+@media (max-width: 640px) {
+  .grain { display: none; }
 }
 .grid-lines {
   position: absolute;
@@ -179,10 +192,12 @@
   border: 1px solid rgba(255,255,255,.08);
   transition: border-color .25s ease, transform .25s ease, background .25s ease;
 }
+@media (hover: hover) {
 .card:hover {
   border-color: rgba(169,155,255,.35);
   background: linear-gradient(180deg, rgba(110,91,255,.09), rgba(255,255,255,.015));
   transform: translateY(-3px);
+}
 }
 .icon-chip {
   display: grid;
@@ -264,6 +279,18 @@
   place-items: center;
   width: 60px;
   height: 60px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  transition: bottom .45s cubic-bezier(.22, 1, .36, 1);
+}
+@media (max-width: 639px) {
+  /* Enquanto o aviso de cookies ocupa a parte de baixo, o botão sobe por cima dele. */
+  .wa-fab { bottom: calc(16px + var(--wa-lift, 0px) + env(safe-area-inset-bottom)); }
+  .wa-fab, .wa-core { width: 56px; height: 56px; }
+  /* O balão cobriria o texto da página numa tela estreita. */
+  .wa-tip { display: none; }
+}
+@media (min-width: 640px) {
+  .wa-fab { bottom: 20px; }
 }
 .wa-core {
   position: relative;

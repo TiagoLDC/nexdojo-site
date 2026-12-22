@@ -80,7 +80,7 @@ const FEATURES = [
 
 export default function Features() {
   return (
-    <section id="funcionalidades" className="relative py-24 lg:py-32">
+    <section id="funcionalidades" className="relative overflow-hidden py-16 sm:py-24 lg:py-32">
       <div className="glow w-[50vh] h-[50vh] -left-[15%] top-[20%]" />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <SectionTitle
@@ -88,22 +88,25 @@ export default function Features() {
           title={
             <>
               Tudo que sua academia
-              <br />
+              {' '}
+              <br className="hidden sm:inline" />
               precisa. <span className="accent-text">Num lugar só.</span>
             </>
           }
           lead="Do primeiro dia de aula do aluno até a faixa preta: o NexDojo acompanha a jornada inteira e organiza a gestão por trás dela."
         />
 
-        <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="mt-10 sm:mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {FEATURES.map((f, i) => (
             <Reveal key={f.title} delay={(i % 4) * 0.06}>
-              <div className="card h-full p-6">
-                <span className="icon-chip">
+              <div className="card h-full p-5 sm:p-6 flex gap-4 sm:block">
+                <span className="icon-chip shrink-0">
                   <f.icon size={20} />
                 </span>
-                <h3 className="mt-5 font-brand text-[17px] font-bold text-ink">{f.title}</h3>
-                <p className="mt-2 text-[14.5px] leading-relaxed text-ink-3">{f.text}</p>
+                <div>
+                  <h3 className="sm:mt-5 font-brand text-[17px] font-bold text-ink">{f.title}</h3>
+                  <p className="mt-1.5 sm:mt-2 text-[14px] sm:text-[14.5px] leading-relaxed text-ink-3">{f.text}</p>
+                </div>
               </div>
             </Reveal>
           ))}

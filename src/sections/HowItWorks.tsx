@@ -23,20 +23,21 @@ const STEPS = [
 
 export default function HowItWorks() {
   return (
-    <section id="como-funciona" className="relative py-24 lg:py-32">
+    <section id="como-funciona" className="relative py-16 sm:py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionTitle
           eyebrow="Como funciona"
           title={
             <>
               Do cadastro ao primeiro
-              <br />
+              {' '}
+              <br className="hidden sm:inline" />
               treino em <span className="accent-text">3 passos.</span>
             </>
           }
         />
 
-        <div className="mt-16 grid md:grid-cols-3 gap-5 relative">
+        <div className="mt-10 sm:mt-16 grid md:grid-cols-3 gap-5 relative">
           <div className="hidden md:block absolute top-[46px] left-[16%] right-[16%] divider" />
           {STEPS.map((s, i) => (
             <Reveal key={s.n} delay={i * 0.1}>

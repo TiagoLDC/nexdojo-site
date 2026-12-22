@@ -22,21 +22,22 @@ const PAINS = [
 
 export default function Pains() {
   return (
-    <section className="relative py-24 lg:py-32">
+    <section className="relative py-16 sm:py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionTitle
           eyebrow="O problema"
           title={
             <>
               Sua academia ainda roda
-              <br />
+              {' '}
+              <br className="hidden sm:inline" />
               no <span className="accent-text">improviso?</span>
             </>
           }
           lead="Planilha, caderno, grupo de WhatsApp e memória. Funciona até a academia crescer, e aí o tempo que era do tatame vai embora no administrativo."
         />
 
-        <div className="mt-16 grid md:grid-cols-3 gap-5">
+        <div className="mt-10 sm:mt-16 grid md:grid-cols-3 gap-5">
           {PAINS.map((p, i) => (
             <Reveal key={p.before} delay={i * 0.08}>
               <div className="card h-full p-7">

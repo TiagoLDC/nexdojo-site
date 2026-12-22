@@ -203,7 +203,7 @@ export default function PrivacyPage() {
             </span>
             <p className="eyebrow">LGPD · Privacidade</p>
           </div>
-          <h1 className="display mt-5 text-[48px] sm:text-[64px] text-ink">
+          <h1 className="display mt-5 text-[40px] sm:text-[64px] text-ink">
             Política de <span className="accent-text">Privacidade</span>
           </h1>
           <p className="mt-4 text-[14px] text-ink-4">Última atualização: {PRIVACY_UPDATED_AT}</p>

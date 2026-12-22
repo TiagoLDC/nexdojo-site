@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Cookie } from 'lucide-react';
 import WhatsAppIcon from './WhatsAppIcon';
@@ -14,6 +14,21 @@ const CONSENT_KEY = 'nexdojo-site:aviso-cookies';
  */
 export default function FloatingLayer() {
   const [showBanner, setShowBanner] = useState(false);
+  // Altura real do aviso: no celular ele ocupa a largura toda embaixo e o botão do
+  // WhatsApp sobe exatamente isso (a altura muda com a largura da tela e a fonte).
+  const bannerRef = useRef<HTMLDivElement>(null);
+  const [bannerH, setBannerH] = useState(0);
+
+  useEffect(() => {
+    const el = bannerRef.current;
+    if (!showBanner || !el) {
+      setBannerH(0);
+      return;
+    }
+    const ro = new ResizeObserver(() => setBannerH(el.offsetHeight));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [showBanner]);
 
   useEffect(() => {
     try {
@@ -40,6 +55,7 @@ export default function FloatingLayer() {
       <AnimatePresence>
         {showBanner && (
           <motion.div
+            ref={bannerRef}
             role="dialog"
             aria-live="polite"
             aria-label="Aviso de cookies"
@@ -74,12 +90,12 @@ export default function FloatingLayer() {
         )}
       </AnimatePresence>
 
-      <WhatsAppButton raised={showBanner} />
+      <WhatsAppButton offset={bannerH} />
     </>
   );
 }
 
-function WhatsAppButton({ raised }: { raised: boolean }) {
+function WhatsAppButton({ offset }: { offset: number }) {
   const wa = whatsappUrl();
   // Sem número configurado (src/config.ts), o botão abre o e-mail de contato.
   const href = wa || `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Quero conhecer o NexDojo')}`;
@@ -90,9 +106,9 @@ function WhatsAppButton({ raised }: { raised: boolean }) {
       {...(wa ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       aria-label="Fale com a gente pelo WhatsApp"
       title="Fale com a gente pelo WhatsApp"
-      className={`wa-fab group fixed right-5 z-50 transition-[bottom] duration-500 ${
-        raised ? 'bottom-[212px] sm:bottom-5' : 'bottom-5'
-      }`}
+      // --wa-lift: altura do aviso + 12px de folga; só vale abaixo de 640px (ver index.css)
+      style={{ ['--wa-lift' as string]: offset ? `${offset + 12}px` : '0px' }}
+      className="wa-fab group fixed right-4 sm:right-5 z-50"
     >
       <span className="wa-ring" />
       <span className="wa-ring wa-ring-2" />

@@ -14,8 +14,8 @@ export default function Highlights() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="rounded-[28px] grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/[0.08] border border-white/[0.08] overflow-hidden">
           {STATS.map((s, i) => (
-            <Reveal key={s.label} delay={i * 0.06} className="p-7 sm:p-9 h-full bg-[oklch(0.165_0.022_265)]">
-              <div className="display text-[52px] sm:text-[64px] accent-text">{s.value}</div>
+            <Reveal key={s.label} delay={i * 0.06} className="p-5 sm:p-9 h-full bg-[oklch(0.165_0.022_265)]">
+              <div className="display text-[42px] sm:text-[64px] accent-text">{s.value}</div>
               <p className="mt-2 text-[14px] leading-snug text-ink-3">{s.label}</p>
             </Reveal>
           ))}

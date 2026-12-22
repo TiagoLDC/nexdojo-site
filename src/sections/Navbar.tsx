@@ -127,19 +127,29 @@ export default function Navbar({ home = true }: { home?: boolean }) {
           </a>
         </div>
 
-        <button
-          type="button"
-          className="lg:hidden p-2 -mr-2 text-ink"
-          onClick={() => setOpen((o) => !o)}
-          aria-label={open ? 'Fechar menu' : 'Abrir menu'}
-          aria-expanded={open}
-        >
-          {open ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        {/* Celular/tablet: o botão principal fica na barra, não só dentro do menu */}
+        <div className="lg:hidden flex items-center gap-2">
+          <a
+            href={SIGNUP_URL}
+            {...NEW_TAB}
+            className="btn-primary !py-2 !px-3.5 !text-[13px] !rounded-[10px] max-[359px]:hidden"
+          >
+            Testar grátis
+          </a>
+          <button
+            type="button"
+            className="p-2 -mr-2 text-ink"
+            onClick={() => setOpen((o) => !o)}
+            aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={open}
+          >
+            {open ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </nav>
 
       {open && (
-        <div className="lg:hidden px-5 pb-6 pt-2 border-t border-white/[0.06]">
+        <div className="lg:hidden px-5 pb-6 pt-2 border-t border-white/[0.06] max-h-[calc(100dvh-72px)] overflow-y-auto">
           <ul className="flex flex-col gap-1">
             {LINKS.map((l) => {
               const isActive = active === l.id;

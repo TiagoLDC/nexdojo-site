@@ -27,7 +27,7 @@ const POINTS = [
 
 export default function Turnstile() {
   return (
-    <section id="catraca" className="relative py-24 lg:py-32 overflow-hidden">
+    <section id="catraca" className="relative py-16 sm:py-24 lg:py-32 overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[oklch(0.19_0.04_275/0.45)] to-transparent pointer-events-none" />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8 grid lg:grid-cols-2 gap-14 items-center">
         <div>
@@ -37,7 +37,8 @@ export default function Turnstile() {
             title={
               <>
                 A catraca que
-                <br />
+                {' '}
+              <br className="hidden sm:inline" />
                 <span className="accent-text">cobra por você.</span>
               </>
             }

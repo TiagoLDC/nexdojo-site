@@ -6,16 +6,16 @@ import { SIGNUP_URL, whatsappUrl, NEW_TAB } from '../config';
 export default function FinalCta() {
   const wa = whatsappUrl();
   return (
-    <section className="relative py-24 lg:py-28">
+    <section className="relative py-16 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[32px] border border-white/10 px-6 py-16 sm:px-16 sm:py-20 text-center bg-[linear-gradient(160deg,oklch(0.30_0.10_280/0.55),oklch(0.17_0.03_265/0.9)_70%)]">
+          <div className="relative overflow-hidden rounded-[32px] border border-white/10 px-5 py-14 sm:px-16 sm:py-20 text-center bg-[linear-gradient(160deg,oklch(0.30_0.10_280/0.55),oklch(0.17_0.03_265/0.9)_70%)]">
             <div className="grid-lines !opacity-20" />
             <div className="glow w-[70%] h-[140%] left-[15%] -top-[60%]" />
 
             <div className="relative">
               <p className="eyebrow">OSS!</p>
-              <h2 className="display mt-4 text-[44px] sm:text-[64px] lg:text-[80px] text-ink">
+              <h2 className="display mt-4 text-[38px] min-[400px]:text-[44px] sm:text-[64px] lg:text-[80px] text-ink">
                 Bora organizar
                 <br />
                 sua <span className="accent-text">academia?</span>

@@ -32,11 +32,11 @@ export default function Hero() {
             <span className="grid place-items-center w-5 h-5 rounded-full bg-accent/25 text-accent-2">
               <span className="w-1.5 h-1.5 rounded-full bg-accent-2" />
             </span>
-            Gestão completa para Jiu-Jitsu e artes marciais
+            Gestão <span className="hidden sm:inline">completa&nbsp;</span>para Jiu-Jitsu e artes marciais
           </motion.span>
 
           <motion.h1
-            className="display mt-7 text-[56px] sm:text-[76px] lg:text-[88px] text-ink"
+            className="display mt-6 sm:mt-7 text-[46px] min-[400px]:text-[52px] sm:text-[76px] lg:text-[88px] text-ink"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.08, ease }}
@@ -47,7 +47,7 @@ export default function Hero() {
           </motion.h1>
 
           <motion.p
-            className="mt-7 text-[18px] leading-relaxed text-ink-3 max-w-[52ch]"
+            className="mt-6 sm:mt-7 text-[16.5px] sm:text-[18px] leading-relaxed text-ink-3 max-w-[52ch]"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.16, ease }}
@@ -170,7 +170,7 @@ function DashboardMock() {
 
       {/* Card flutuante: catraca */}
       <motion.div
-        className="absolute -left-4 sm:-left-10 -bottom-8 glass rounded-2xl p-3 pr-5 flex items-center gap-3 shadow-2xl"
+        className="hidden sm:flex absolute -left-10 -bottom-8 glass rounded-2xl p-3 pr-5 items-center gap-3 shadow-2xl"
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.7, delay: 1.1, ease }}
@@ -186,7 +186,7 @@ function DashboardMock() {
 
       {/* Card flutuante: pagamento */}
       <motion.div
-        className="absolute -right-2 sm:-right-6 -top-6 glass rounded-2xl p-3 pr-5 flex items-center gap-3 shadow-2xl"
+        className="hidden sm:flex absolute -right-6 -top-6 glass rounded-2xl p-3 pr-5 items-center gap-3 shadow-2xl"
         initial={{ opacity: 0, y: -16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 1.3, ease }}

@@ -8,8 +8,8 @@ export default function Footer() {
   return (
     <footer className="relative border-t border-white/[0.07] pt-16 pb-10">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div className="col-span-2 md:col-span-1">
             <Brand />
             <p className="mt-5 text-[14px] leading-relaxed text-ink-3 max-w-[36ch]">
               Sistema de gestão para academias de Jiu-Jitsu e artes marciais. Feito por quem vive o tatame.
@@ -35,6 +35,7 @@ export default function Footer() {
             ]}
           />
           <FooterCol
+            className="col-span-2 md:col-span-1"
             title="Contato"
             links={[
               [CONTACT_EMAIL, `mailto:${CONTACT_EMAIL}`],
@@ -56,9 +57,9 @@ export default function Footer() {
   );
 }
 
-function FooterCol({ title, links }: { title: string; links: [string, string][] }) {
+function FooterCol({ title, links, className }: { title: string; links: [string, string][]; className?: string }) {
   return (
-    <div>
+    <div className={className}>
       <h4 className="eyebrow !text-ink-4">{title}</h4>
       <ul className="mt-5 space-y-3">
         {links.map(([label, href]) => (
