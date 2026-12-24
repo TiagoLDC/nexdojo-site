@@ -23,6 +23,7 @@ export default function Footer() {
               ['Funcionalidades', '/#funcionalidades'],
               ['Catraca facial', '/#catraca'],
               ['Portal do aluno', '/#portal'],
+              ['Sugira melhorias', '/#evolucao'],
               ['Como funciona', '/#como-funciona'],
             ]}
           />

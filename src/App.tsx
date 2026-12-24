@@ -7,6 +7,7 @@ import Features from './sections/Features';
 import Turnstile from './sections/Turnstile';
 import Portal from './sections/Portal';
 import Highlights from './sections/Highlights';
+import Evolution from './sections/Evolution';
 import HowItWorks from './sections/HowItWorks';
 import Faq from './sections/Faq';
 import FinalCta from './sections/FinalCta';
@@ -27,6 +28,7 @@ export default function App() {
         <Turnstile />
         <Portal />
         <Highlights />
+        <Evolution />
         <HowItWorks />
         <Faq />
         <FinalCta />

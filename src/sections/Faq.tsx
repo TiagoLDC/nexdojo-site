@@ -26,6 +26,10 @@ const FAQ = [
     a: 'Você decide. Dá para definir em quantos dias de atraso o aluno é inativado e bloqueado na catraca. Quando o pagamento é registrado, ele volta a ficar ativo automaticamente. Se preferir, deixe desligado.',
   },
   {
+    q: 'Posso pedir uma funcionalidade nova?',
+    a: 'Pode e deve. O NexDojo passa por revisões constantes, e as sugestões das academias são avaliadas junto com quem pediu. Várias funcionalidades recentes nasceram assim. Quando uma melhoria entra, ela chega para você automaticamente, sem instalar nada.',
+  },
+  {
     q: 'Meus dados ficam seguros?',
     a: 'Cada pessoa acessa com login e senha próprios e vê só o que o perfil dela permite. Toda alteração importante fica registrada no log do sistema, e itens excluídos vão para uma lixeira antes de sumir.',
   },
