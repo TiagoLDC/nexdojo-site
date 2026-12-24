@@ -12,7 +12,7 @@ export default function Evolution() {
   const { t } = useI18n();
   const e = t.evolution;
   return (
-    <section id="evolucao" className="relative overflow-hidden py-16 sm:py-24 lg:py-32">
+    <section id="evolucao" className="relative overflow-hidden py-12 sm:py-16 lg:py-20">
       <div className="glow w-[55vh] h-[55vh] -right-[10%] top-[10%]" />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <SectionTitle

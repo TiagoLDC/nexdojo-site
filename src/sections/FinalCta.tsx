@@ -10,7 +10,7 @@ export default function FinalCta() {
   const f = t.finalCta;
   const wa = whatsappUrl(t.whatsapp.message);
   return (
-    <section className="relative py-16 sm:py-24 lg:py-28">
+    <section className="relative py-12 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
           <div className="relative overflow-hidden rounded-[32px] border border-white/10 px-5 py-14 sm:px-16 sm:py-20 text-center bg-[linear-gradient(160deg,oklch(0.30_0.10_280/0.55),oklch(0.17_0.03_265/0.9)_70%)]">

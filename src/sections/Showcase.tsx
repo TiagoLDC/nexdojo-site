@@ -27,7 +27,7 @@ export default function Showcase() {
   const [zoom, setZoom] = useState<{ src: string; title: string } | null>(null);
 
   return (
-    <section id="por-dentro" className="relative overflow-hidden py-16 sm:py-24 lg:py-32">
+    <section id="por-dentro" className="relative overflow-hidden py-12 sm:py-16 lg:py-20">
       <div className="glow w-[60vh] h-[60vh] left-1/2 -translate-x-1/2 top-[15%]" />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <SectionTitle

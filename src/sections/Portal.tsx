@@ -11,7 +11,7 @@ const ICONS = [Link2, CalendarCheck, Award, CreditCard, FileText, Bell];
 export default function Portal() {
   const { t } = useI18n();
   return (
-    <section id="portal" className="relative overflow-hidden py-16 sm:py-24 lg:py-32">
+    <section id="portal" className="relative overflow-hidden py-12 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 grid lg:grid-cols-[1fr_1.1fr] gap-16 items-center">
         <Reveal className="order-2 lg:order-1">
           <PhoneMock />

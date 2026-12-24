@@ -24,7 +24,7 @@ const ICONS = [Users, QrCode, Award, Wallet, CalendarDays, Megaphone, MessageSqu
 export default function Features() {
   const { t } = useI18n();
   return (
-    <section id="funcionalidades" className="relative overflow-hidden py-16 sm:py-24 lg:py-32">
+    <section id="funcionalidades" className="relative overflow-hidden py-12 sm:py-16 lg:py-20">
       <div className="glow w-[50vh] h-[50vh] -left-[15%] top-[20%]" />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <SectionTitle

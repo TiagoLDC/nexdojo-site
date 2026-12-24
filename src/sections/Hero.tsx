@@ -9,7 +9,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export default function Hero() {
   const { t } = useI18n();
   return (
-    <section id="topo" className="relative pt-[132px] pb-20 lg:pt-[160px] lg:pb-28 overflow-hidden">
+    <section id="topo" className="relative pt-[132px] pb-16 lg:pt-[160px] lg:pb-20 overflow-hidden">
       <div className="grid-lines" />
       <div className="glow w-[60vh] h-[60vh] -right-[10%] top-[10%]" />
 

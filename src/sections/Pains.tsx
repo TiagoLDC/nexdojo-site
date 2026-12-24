@@ -11,7 +11,7 @@ const ICONS = [FileSpreadsheet, NotebookPen, HelpCircle];
 export default function Pains() {
   const { t } = useI18n();
   return (
-    <section className="relative py-16 sm:py-24 lg:py-32">
+    <section className="relative py-12 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionTitle
           eyebrow={t.pains.eyebrow}
