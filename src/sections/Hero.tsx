@@ -1,10 +1,13 @@
 import { motion } from 'motion/react';
 import { ArrowRight, CheckCircle2, ScanFace, Wallet } from 'lucide-react';
 import { SIGNUP_URL, NEW_TAB } from '../config';
+import { useI18n } from '../i18n/I18nProvider';
+import Rich from '../i18n/Rich';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function Hero() {
+  const { t } = useI18n();
   return (
     <section id="topo" className="relative pt-[132px] pb-20 lg:pt-[160px] lg:pb-28 overflow-hidden">
       <div className="grid-lines" />
@@ -23,7 +26,8 @@ export default function Hero() {
               <span className="w-1.5 h-1.5 rounded-full bg-accent-2" />
             </span>
             <span>
-              Gestão <span className="hidden sm:inline">completa </span>para Jiu-Jitsu e artes marciais
+              <span className="sm:hidden">{t.hero.pillShort}</span>
+              <span className="hidden sm:inline">{t.hero.pillFull}</span>
             </span>
           </motion.span>
 
@@ -33,9 +37,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.08, ease }}
           >
-            Menos planilha.
-            <br />
-            Mais <span className="accent-text">tatame.</span>
+            <Rich text={t.hero.title} />
           </motion.h1>
 
           <motion.p
@@ -44,9 +46,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.16, ease }}
           >
-            Alunos, presenças, graduações, mensalidades e catraca com reconhecimento facial
-            em um só sistema. O NexDojo cuida da parte chata para você voltar a fazer o que
-            ama: <strong className="text-ink font-semibold">dar aula</strong>.
+            <Rich text={t.hero.lead} strongClassName="text-ink font-semibold" />
           </motion.p>
 
           <motion.div
@@ -56,10 +56,10 @@ export default function Hero() {
             transition={{ duration: 0.7, delay: 0.24, ease }}
           >
             <a href={SIGNUP_URL} {...NEW_TAB} className="btn-primary !py-4 !px-7 !text-[16px]">
-              Criar minha academia grátis <ArrowRight size={18} />
+              {t.hero.cta} <ArrowRight size={18} />
             </a>
             <a href="#funcionalidades" className="btn-ghost !py-4">
-              Ver funcionalidades
+              {t.hero.secondary}
             </a>
           </motion.div>
 
@@ -69,9 +69,9 @@ export default function Hero() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.7, delay: 0.4 }}
           >
-            {['Sem cartão de crédito', 'Pronto em minutos', '100% online, no PC e no celular'].map((t) => (
-              <li key={t} className="flex items-center gap-2">
-                <CheckCircle2 size={16} className="text-accent-2" /> {t}
+            {t.hero.checks.map((c) => (
+              <li key={c} className="flex items-center gap-2">
+                <CheckCircle2 size={16} className="text-accent-2" /> {c}
               </li>
             ))}
           </motion.ul>
@@ -95,6 +95,7 @@ export default function Hero() {
 
 // Print real do sistema (tela de Relatórios da academia fictícia — ver capture/).
 function SystemShot() {
+  const { t } = useI18n();
   return (
     <div className="relative">
       <div className="glow w-[90%] h-[90%] left-[5%] top-[5%]" />
@@ -113,7 +114,7 @@ function SystemShot() {
         </div>
         <img
           src="/media/desk-relatorios.webp"
-          alt="Relatórios do NexDojo: alunos ativos, presenças por dia e alunos por faixa"
+          alt={t.hero.shotAlt}
           width={1600}
           height={1000}
           fetchPriority="high"
@@ -132,8 +133,8 @@ function SystemShot() {
           <ScanFace size={20} />
         </span>
         <span className="leading-tight">
-          <span className="block text-[13px] font-bold text-ink">Acesso liberado</span>
-          <span className="block text-[11px] text-ink-3">Catraca · reconhecimento facial</span>
+          <span className="block text-[13px] font-bold text-ink">{t.hero.cardAccessTitle}</span>
+          <span className="block text-[11px] text-ink-3">{t.hero.cardAccessText}</span>
         </span>
       </motion.div>
 
@@ -148,8 +149,8 @@ function SystemShot() {
           <Wallet size={18} />
         </span>
         <span className="leading-tight">
-          <span className="block text-[13px] font-bold text-ink">Mensalidade paga</span>
-          <span className="block text-[11px] text-ink-3">Aluno reativado automaticamente</span>
+          <span className="block text-[13px] font-bold text-ink">{t.hero.cardPaidTitle}</span>
+          <span className="block text-[11px] text-ink-3">{t.hero.cardPaidText}</span>
         </span>
       </motion.div>
     </div>

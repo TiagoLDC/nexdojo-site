@@ -16,6 +16,28 @@ npm run build    # gera dist/ (site estático)
   Com `WHATSAPP_NUMBER` vazio, o botão flutuante e os botões de WhatsApp não aparecem.
 - `src/sections/*` — uma seção por arquivo, na ordem de `src/App.tsx`.
 - `src/index.css` — design system (copiado da tela de login do sistema).
+- `src/i18n/locales/*.ts` — **todos os textos do site**, um arquivo por idioma (ver abaixo).
+
+## Idiomas
+
+O site está em português (Brasil), inglês e espanhol. Todo texto visível fica em
+`src/i18n/locales/<idioma>.ts`; os componentes só leem `t.<seção>.<chave>` via `useI18n()`.
+
+- **Detecção** (`src/i18n/detect.ts`), nesta ordem: `?lang=` na URL (só naquela visita) →
+  escolha salva no navegador (`localStorage`, chave `nexdojo-site:idioma`) → idiomas do
+  navegador → fuso horário do aparelho (ex.: Buenos Aires → espanhol) → inglês. Nada sai do
+  navegador do visitante.
+- **Troca**: seletor no topo (computador), no menu (celular) e no rodapé. A escolha fica salva.
+- **Marcações nos textos** (`src/i18n/Rich.tsx`): `[[destaque roxo]]`, `**negrito**`,
+  `" | "` = quebra de linha só no tablet/PC, `\n` = quebra sempre, `{nome}` = valor do componente.
+
+**Novo idioma:** copie `locales/en.ts` para `locales/<código>.ts`, traduza, e acrescente uma
+linha em `LANGUAGES` (`src/i18n/languages.ts`). O `pt-BR.ts` é a referência: o build
+(`tsc`) acusa qualquer chave que faltar. Opcional: fusos do país em `TIMEZONE_HINTS`
+(`detect.ts`) e o `<link rel="alternate" hreflang>` no `index.html`.
+
+Os prints e clipes do sistema (`public/media`) ficam em português em todos os idiomas, porque
+o sistema só tem interface em português.
 
 ## Deploy
 

@@ -2,15 +2,19 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { Menu, X, ArrowRight } from 'lucide-react';
 import Brand from '../components/Brand';
+import LanguageSwitcher from '../components/LanguageSwitcher';
 import { LOGIN_URL, SIGNUP_URL, NEW_TAB } from '../config';
+import { useI18n } from '../i18n/I18nProvider';
+import type { Messages } from '../i18n/locales/pt-BR';
 
-const LINKS = [
-  { id: 'por-dentro', label: 'Por dentro' },
-  { id: 'funcionalidades', label: 'Funcionalidades' },
-  { id: 'catraca', label: 'Catraca facial' },
-  { id: 'portal', label: 'Portal do aluno' },
-  { id: 'como-funciona', label: 'Como funciona' },
-  { id: 'faq', label: 'Dúvidas' },
+// id da seção na página -> chave do texto em t.nav.links
+const LINKS: { id: string; key: keyof Messages['nav']['links'] }[] = [
+  { id: 'por-dentro', key: 'porDentro' },
+  { id: 'funcionalidades', key: 'funcionalidades' },
+  { id: 'catraca', key: 'catraca' },
+  { id: 'portal', key: 'portal' },
+  { id: 'como-funciona', key: 'comoFunciona' },
+  { id: 'faq', key: 'faq' },
 ];
 
 /**
@@ -62,6 +66,7 @@ function useActiveSection(enabled: boolean) {
  * destacado); false nas outras páginas (links voltam para a inicial).
  */
 export default function Navbar({ home = true }: { home?: boolean }) {
+  const { t } = useI18n();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, pin] = useActiveSection(home);
@@ -88,7 +93,7 @@ export default function Navbar({ home = true }: { home?: boolean }) {
       }`}
     >
       <nav className="mx-auto max-w-7xl px-5 sm:px-8 h-[72px] flex items-center justify-between">
-        <a href={home ? '#topo' : '/'} aria-label="NexDojo — início">
+        <a href={home ? '#topo' : '/'} aria-label={t.nav.homeAria}>
           <Brand />
         </a>
 
@@ -105,7 +110,7 @@ export default function Navbar({ home = true }: { home?: boolean }) {
                     isActive ? 'text-ink bg-white/[0.06]' : 'text-ink-3 hover:text-ink'
                   }`}
                 >
-                  {l.label}
+                  {t.nav.links[l.key]}
                   {isActive && (
                     <motion.span
                       layoutId="nav-active"
@@ -119,12 +124,13 @@ export default function Navbar({ home = true }: { home?: boolean }) {
           })}
         </ul>
 
-        <div className="hidden lg:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-2">
+          <LanguageSwitcher />
           <a href={LOGIN_URL} className="text-[14px] font-semibold text-ink-2 hover:text-ink px-3 py-2 transition-colors">
-            Entrar
+            {t.nav.login}
           </a>
           <a href={SIGNUP_URL} {...NEW_TAB} className="btn-primary !py-2.5 !px-5 !text-[14px]">
-            Testar grátis <ArrowRight size={16} />
+            {t.nav.trial} <ArrowRight size={16} />
           </a>
         </div>
 
@@ -135,13 +141,13 @@ export default function Navbar({ home = true }: { home?: boolean }) {
             {...NEW_TAB}
             className="btn-primary !py-2 !px-3.5 !text-[13px] !rounded-[10px] max-[359px]:hidden"
           >
-            Testar grátis
+            {t.nav.trial}
           </a>
           <button
             type="button"
             className="p-2 -mr-2 text-ink"
             onClick={() => setOpen((o) => !o)}
-            aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+            aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={open}
           >
             {open ? <X size={24} /> : <Menu size={24} />}
@@ -169,16 +175,17 @@ export default function Navbar({ home = true }: { home?: boolean }) {
                         isActive ? 'bg-gradient-to-b from-[#A99BFF] to-[#6E5BFF]' : 'bg-transparent'
                       }`}
                     />
-                    {l.label}
+                    {t.nav.links[l.key]}
                   </a>
                 </li>
               );
             })}
           </ul>
           <div className="mt-4 grid grid-cols-2 gap-3">
-            <a href={LOGIN_URL} className="btn-ghost">Entrar</a>
-            <a href={SIGNUP_URL} {...NEW_TAB} className="btn-primary">Testar grátis</a>
+            <a href={LOGIN_URL} className="btn-ghost">{t.nav.login}</a>
+            <a href={SIGNUP_URL} {...NEW_TAB} className="btn-primary">{t.nav.trial}</a>
           </div>
+          <LanguageSwitcher variant="inline" className="mt-5 flex-wrap" />
         </div>
       )}
     </header>

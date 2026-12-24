@@ -1,23 +1,11 @@
-const ITEMS = [
-  'Jiu-Jitsu',
-  'Judô',
-  'Muay Thai',
-  'MMA',
-  'Karatê',
-  'Boxe',
-  'Taekwondo',
-  'Kickboxing',
-  'Wrestling',
-  'Capoeira',
-  'Kung Fu',
-  'Jiu-Jitsu Kids',
-];
+import { useI18n } from '../i18n/I18nProvider';
 
 export default function Modalities() {
-  const row = [...ITEMS, ...ITEMS];
+  const { t } = useI18n();
+  const row = [...t.modalities.items, ...t.modalities.items];
   return (
-    <section aria-label="Modalidades atendidas" className="relative py-10 border-y border-white/[0.06] bg-white/[0.015]">
-      <p className="text-center eyebrow !text-ink-4 mb-6">Feito para academias de</p>
+    <section aria-label={t.modalities.aria} className="relative py-10 border-y border-white/[0.06] bg-white/[0.015]">
+      <p className="text-center eyebrow !text-ink-4 mb-6">{t.modalities.eyebrow}</p>
       <div className="marquee-mask overflow-hidden">
         <div className="marquee-track">
           {row.map((m, i) => (
