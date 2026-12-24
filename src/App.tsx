@@ -2,6 +2,7 @@ import Navbar from './sections/Navbar';
 import Hero from './sections/Hero';
 import Modalities from './sections/Modalities';
 import Pains from './sections/Pains';
+import Showcase from './sections/Showcase';
 import Features from './sections/Features';
 import Turnstile from './sections/Turnstile';
 import Portal from './sections/Portal';
@@ -21,6 +22,7 @@ export default function App() {
         <Hero />
         <Modalities />
         <Pains />
+        <Showcase />
         <Features />
         <Turnstile />
         <Portal />

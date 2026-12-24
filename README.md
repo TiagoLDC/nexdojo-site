@@ -41,3 +41,21 @@ docker compose --project-name nexdojo-site up -d --build
 
 Caminhos que não são arquivos do site (ex.: `/login/<academia>`) são redirecionados
 para `https://sistema.nexdojo.com.br` mantendo o caminho (ver `nginx.conf`).
+
+## Prints e clipes do sistema (`capture/`)
+
+A seção "Por dentro do sistema" usa telas reais de uma **academia fictícia** no QAS
+("Academia Tatame Nex", dados inventados). Para refazer a mídia:
+
+```bash
+cd capture
+npm install && npx playwright install chromium   # uma vez
+py seed_demo.py          # cria/popula a academia de demo (só se ainda não existir)
+node capture.mjs         # prints (out/shots) e clipes (out/clips), em navegador headless
+node publish.mjs         # converte (WebP/MP4) e copia para public/media
+```
+
+- O login do admin de demonstração fica em `capture/.env`, **fora do git** (o repositório é público).
+- A etiqueta "VERSÃO QAS" e o endereço `qas.nexdojo.com.br` são escondidos/trocados só na captura,
+  por CSS e script injetados; nada muda no QAS.
+- `capture/` não entra no build do site nem na imagem Docker (`.dockerignore`).

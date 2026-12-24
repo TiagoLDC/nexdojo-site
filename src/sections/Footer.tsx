@@ -19,6 +19,7 @@ export default function Footer() {
           <FooterCol
             title="Produto"
             links={[
+              ['Por dentro do sistema', '/#por-dentro'],
               ['Funcionalidades', '/#funcionalidades'],
               ['Catraca facial', '/#catraca'],
               ['Portal do aluno', '/#portal'],

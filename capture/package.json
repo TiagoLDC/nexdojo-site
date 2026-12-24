@@ -1,0 +1,13 @@
+{
+  "name": "nexdojo-site-capture",
+  "private": true,
+  "type": "module",
+  "description": "Gera os prints e clipes do sistema (academia fictícia no QAS) usados na landing page. Não entra no build do site.",
+  "scripts": {
+    "shots": "node shots.mjs"
+  },
+  "devDependencies": {
+    "ffmpeg-static": "^5.3.0",
+    "playwright": "^1.66.1"
+  }
+}

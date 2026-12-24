@@ -5,6 +5,7 @@ import Brand from '../components/Brand';
 import { LOGIN_URL, SIGNUP_URL, NEW_TAB } from '../config';
 
 const LINKS = [
+  { id: 'por-dentro', label: 'Por dentro' },
   { id: 'funcionalidades', label: 'Funcionalidades' },
   { id: 'catraca', label: 'Catraca facial' },
   { id: 'portal', label: 'Portal do aluno' },
