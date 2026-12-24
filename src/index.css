@@ -121,7 +121,14 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  padding-right: 0.08em; /* itálico não corta a última letra */
+  /* O gradiente só pinta dentro da caixa do texto, e o itálico do Anton inclina as letras
+     para fora dela pela direita (cortava o "1" de "01" e o "?" de "dúvida?"). A folga
+     aumenta a caixa; a margem negativa devolve o espaço, para o texto não se deslocar.
+     O clone repete a folga em cada linha quando o destaque quebra em duas. */
+  padding-right: 0.2em;
+  margin-right: -0.2em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 .eyebrow {
   font-family: var(--font-mono);
