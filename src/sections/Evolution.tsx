@@ -1,14 +1,12 @@
-import { ArrowRight, Lightbulb, MessageCircle, RefreshCw, Rocket, Sparkles } from 'lucide-react';
+import { Lightbulb, MessageCircle, MousePointerClick, RefreshCw, Rocket, Sparkles } from 'lucide-react';
 import Reveal from '../components/Reveal';
 import SectionTitle from '../components/SectionTitle';
-import WhatsAppIcon from '../components/WhatsAppIcon';
-import { CONTACT_EMAIL, whatsappUrl } from '../config';
 
 const STEPS = [
   {
     icon: Lightbulb,
     title: 'Você sugere',
-    text: 'Sentiu falta de algo no dia a dia da academia? Conte pra gente pelo WhatsApp ou e-mail.',
+    text: 'Sentiu falta de algo no dia a dia da academia? Envie sua sugestão direto pelo painel do NexDojo.',
   },
   {
     icon: MessageCircle,
@@ -31,9 +29,6 @@ const CHANGELOG = [
 ];
 
 export default function Evolution() {
-  const wa = whatsappUrl('Olá! Tenho uma sugestão para o NexDojo:');
-  const suggestHref = wa || `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Sugestão para o NexDojo')}`;
-
   return (
     <section id="evolucao" className="relative overflow-hidden py-16 sm:py-24 lg:py-32">
       <div className="glow w-[55vh] h-[55vh] -right-[10%] top-[10%]" />
@@ -88,15 +83,17 @@ export default function Evolution() {
               <p className="mt-4 text-[14px] leading-relaxed text-ink-3">
                 Cada melhoria chega para todos automaticamente: é só abrir o sistema.
               </p>
+              {/* Envio de sugestão fica dentro do sistema (funcionalidade do painel) */}
               <div className="mt-auto pt-7">
-                <a
-                  href={suggestHref}
-                  {...(wa ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className="btn-primary w-full sm:w-auto"
-                >
-                  {wa ? <WhatsAppIcon size={18} /> : <Lightbulb size={18} />} Enviar uma sugestão
-                  <ArrowRight size={16} />
-                </a>
+                <div className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                  <span className="icon-chip !w-10 !h-10 shrink-0">
+                    <MousePointerClick size={18} />
+                  </span>
+                  <p className="text-[14px] leading-relaxed text-ink-2">
+                    <strong className="text-ink font-bold">Sugestões direto pelo painel.</strong> Dentro do NexDojo,
+                    você envia a sua ideia em poucos cliques e acompanha a resposta da nossa equipe.
+                  </p>
+                </div>
               </div>
             </div>
           </Reveal>

@@ -27,7 +27,7 @@ const FAQ = [
   },
   {
     q: 'Posso pedir uma funcionalidade nova?',
-    a: 'Pode e deve. O NexDojo passa por revisões constantes, e as sugestões das academias são avaliadas junto com quem pediu. Várias funcionalidades recentes nasceram assim. Quando uma melhoria entra, ela chega para você automaticamente, sem instalar nada.',
+    a: 'Pode e deve. A sugestão é enviada pelo próprio painel do NexDojo. O sistema passa por revisões constantes, e as sugestões das academias são avaliadas junto com quem pediu. Várias funcionalidades recentes nasceram assim. Quando uma melhoria entra, ela chega para você automaticamente, sem instalar nada.',
   },
   {
     q: 'Meus dados ficam seguros?',
