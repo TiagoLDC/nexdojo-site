@@ -17,7 +17,7 @@ const webp = (src, dst, width, q = 80) =>
 
 for (const f of readdirSync(join(OUT, 'shots'))) {
   const name = f.replace('.png', '');
-  webp(join(OUT, 'shots', f), join(DEST, `${name}.webp`), name.startsWith('mob-') ? 640 : 1600);
+  webp(join(OUT, 'shots', f), join(DEST, `${name}.webp`), name.startsWith('mob-') || name.startsWith('aluno-') ? 640 : 1600);
 }
 for (const f of readdirSync(join(OUT, 'clips'))) {
   const src = join(OUT, 'clips', f);

@@ -5,7 +5,8 @@
 import { chromium } from 'playwright';
 import ffmpegPath from 'ffmpeg-static';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readFileSync, readdirSync, renameSync, rmSync } from 'node:fs';
+import { appendFileSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { randomBytes } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -21,13 +22,32 @@ const OUT = join(HERE, 'out');
 const HIDE_QAS_CSS = `div.fixed:has(> .bg-amber-400) { display: none !important; }`;
 
 // ── sessão ───────────────────────────────────────────────────────────────────
-async function login(browser) {
+// Aluna fictícia usada no print do Portal do aluno (conta criada pelo admin de demo).
+const STUDENT_EMAIL = env.STUDENT_EMAIL || 'camila.moreira@example.com';
+
+function saveEnv(key, value) {
+  env[key] = value;
+  const lines = readFileSync(join(HERE, '.env'), 'utf8').split(/\r?\n/).filter((l) => l && !l.startsWith(key + '='));
+  writeFileSync(join(HERE, '.env'), [...lines, `${key}=${value}`].join('\n') + '\n');
+}
+
+async function login(browser, email = env.DEMO_EMAIL, password = env.DEMO_PASSWORD, envKey = 'DEMO_PASSWORD') {
   const ctx = await browser.newContext({ locale: 'pt-BR' });
   const page = await ctx.newPage();
   await page.goto(`${BASE}/login`);
-  await page.fill('input[type="email"]', env.DEMO_EMAIL);
-  await page.fill('input[type="password"]', env.DEMO_PASSWORD);
+  await page.fill('input[type="email"]', email);
+  await page.fill('input[type="password"]', password);
   await page.click('button[type="submit"]');
+  // Senha definida pelo admin: o sistema obriga a trocar no primeiro acesso.
+  const newPass = page.getByPlaceholder('Mín. 6 caracteres');
+  const forced = await newPass.waitFor({ timeout: 6000 }).then(() => true).catch(() => false);
+  if (forced) {
+    const pw = 'Demo#' + randomBytes(6).toString('base64url');
+    await newPass.fill(pw);
+    await page.getByPlaceholder('Repita a senha').fill(pw);
+    await page.getByPlaceholder('Repita a senha').press('Enter');
+    saveEnv(envKey, pw);
+  }
   await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 30000 });
   await page.evaluate(() => {
     const raw = localStorage.getItem('nexdojo-ui');
@@ -134,7 +154,6 @@ const MOB = { width: 390, height: 844 };
 
 async function shots(browser, session) {
   const dir = join(OUT, 'shots');
-  rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
 
   const { ctx, page } = await newPage(browser, session, { viewport: DESK, scale: 2 });
@@ -163,6 +182,18 @@ async function shots(browser, session) {
     console.log('print mob', name);
   }
   await m.ctx.close();
+}
+
+// ── portal do aluno (celular) ───────────────────────────────────────────────
+async function aluno(browser) {
+  const dir = join(OUT, 'shots');
+  mkdirSync(dir, { recursive: true });
+  const session = await login(browser, STUDENT_EMAIL, env.STUDENT_PASSWORD || 'Demo123456', 'STUDENT_PASSWORD');
+  const { ctx, page } = await newPage(browser, session, { viewport: MOB, scale: 3 });
+  await go(page, '/');
+  await page.screenshot({ path: join(dir, 'aluno-inicio.png') });
+  console.log('print aluno');
+  await ctx.close();
 }
 
 // ── clipes ───────────────────────────────────────────────────────────────────
@@ -238,6 +269,7 @@ async function clips(browser, session) {
 const mode = process.argv[2] ?? 'all';
 const browser = await chromium.launch({ args: ['--lang=pt-BR'] });
 try {
+  if (mode === 'aluno' || mode === 'all') await aluno(browser);
   const session = await login(browser);
   if (mode === 'shots' || mode === 'all') await shots(browser, session);
   if (mode === 'clips' || mode === 'all') await clips(browser, session);

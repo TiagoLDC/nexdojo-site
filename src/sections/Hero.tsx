@@ -1,15 +1,5 @@
-import type { ReactNode } from 'react';
 import { motion } from 'motion/react';
-import {
-  ArrowRight,
-  CheckCircle2,
-  Users,
-  CalendarCheck,
-  Wallet,
-  Award,
-  ScanFace,
-  TrendingUp,
-} from 'lucide-react';
+import { ArrowRight, CheckCircle2, ScanFace, Wallet } from 'lucide-react';
 import { SIGNUP_URL, NEW_TAB } from '../config';
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -32,7 +22,9 @@ export default function Hero() {
             <span className="grid place-items-center w-5 h-5 rounded-full bg-accent/25 text-accent-2">
               <span className="w-1.5 h-1.5 rounded-full bg-accent-2" />
             </span>
-            Gestão <span className="hidden sm:inline">completa&nbsp;</span>para Jiu-Jitsu e artes marciais
+            <span>
+              Gestão <span className="hidden sm:inline">completa </span>para Jiu-Jitsu e artes marciais
+            </span>
           </motion.span>
 
           <motion.h1
@@ -92,7 +84,7 @@ export default function Hero() {
           transition={{ duration: 0.9, delay: 0.2, ease }}
           className="relative"
         >
-          <DashboardMock />
+          <SystemShot />
         </motion.div>
       </div>
     </section>
@@ -101,71 +93,32 @@ export default function Hero() {
 
 /* ─────────────────────────────────────────────────────────────── */
 
-const BARS = [42, 58, 51, 72, 64, 88, 34];
-const DAYS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
-
-function DashboardMock() {
+// Print real do sistema (tela de Relatórios da academia fictícia — ver capture/).
+function SystemShot() {
   return (
     <div className="relative">
-      {/* Janela */}
-      <div className="glass rounded-[22px] p-4 sm:p-5 shadow-[0_40px_120px_-20px_rgba(40,20,140,.55)]">
-        <div className="flex items-center justify-between mb-4">
-          <div className="flex gap-1.5">
+      <div className="glow w-[90%] h-[90%] left-[5%] top-[5%]" />
+      {/* Janela do navegador */}
+      <div className="relative rounded-[18px] sm:rounded-[22px] overflow-hidden border border-white/10 bg-[oklch(0.17_0.02_265)] shadow-[0_40px_120px_-20px_rgba(40,20,140,.6)]">
+        <div className="flex items-center gap-3 px-3 sm:px-4 h-8 sm:h-9 border-b border-white/[0.07]">
+          <span className="flex gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
             <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
             <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
-          </div>
-          <span className="font-mono text-[10px] tracking-[0.16em] text-ink-4 uppercase">Painel da academia</span>
+          </span>
+          <span className="flex-1 max-w-[260px] mx-auto truncate rounded-md bg-white/[0.05] px-3 py-0.5 text-center font-mono text-[10.5px] text-ink-4">
+            sistema.nexdojo.com.br
+          </span>
+          <span className="w-[42px]" />
         </div>
-
-        {/* KPIs */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <Kpi icon={<Users size={15} />} label="Alunos ativos" value="214" delta="+12" />
-          <Kpi icon={<CalendarCheck size={15} />} label="Presenças hoje" value="87" delta="+9%" />
-          <Kpi icon={<Wallet size={15} />} label="Recebido no mês" value="R$ 31,2k" delta="+6%" />
-          <Kpi icon={<Award size={15} />} label="Aptos a graduar" value="11" />
-        </div>
-
-        <div className="mt-3 grid sm:grid-cols-[1.4fr_1fr] gap-2.5">
-          {/* Gráfico */}
-          <div className="rounded-2xl bg-white/[0.03] border border-white/[0.07] p-4">
-            <div className="flex items-center justify-between">
-              <span className="text-[12px] font-semibold text-ink-2">Presenças na semana</span>
-              <span className="flex items-center gap-1 text-[11px] text-emerald-400 font-semibold">
-                <TrendingUp size={12} /> 18%
-              </span>
-            </div>
-            <div className="mt-4 h-[120px] flex items-end gap-2">
-              {BARS.map((h, i) => (
-                <div key={DAYS[i]} className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
-                  <motion.div
-                    className="w-full rounded-md"
-                    style={{
-                      background:
-                        i === 5
-                          ? 'linear-gradient(180deg,#A99BFF,#6E5BFF)'
-                          : 'linear-gradient(180deg,rgba(169,155,255,.45),rgba(110,91,255,.18))',
-                    }}
-                    initial={{ height: 0 }}
-                    animate={{ height: `${h}%` }}
-                    transition={{ duration: 0.9, delay: 0.6 + i * 0.06, ease }}
-                  />
-                  <span className="text-[9px] text-ink-4 font-mono">{DAYS[i]}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Próximas graduações */}
-          <div className="rounded-2xl bg-white/[0.03] border border-white/[0.07] p-4">
-            <span className="text-[12px] font-semibold text-ink-2">Próximas graduações</span>
-            <ul className="mt-3 space-y-3">
-              <Grad name="Lucas M." from="#f8fafc" to="#3b82f6" />
-              <Grad name="Ana P." from="#3b82f6" to="#7c3aed" />
-              <Grad name="Rafael S." from="#7c3aed" to="#7c4a1e" />
-            </ul>
-          </div>
-        </div>
+        <img
+          src="/media/desk-relatorios.webp"
+          alt="Relatórios do NexDojo: alunos ativos, presenças por dia e alunos por faixa"
+          width={1600}
+          height={1000}
+          fetchPriority="high"
+          className="block w-full aspect-[16/10] object-cover object-left-top"
+        />
       </div>
 
       {/* Card flutuante: catraca */}
@@ -200,31 +153,5 @@ function DashboardMock() {
         </span>
       </motion.div>
     </div>
-  );
-}
-
-function Kpi({ icon, label, value, delta }: { icon: ReactNode; label: string; value: string; delta?: string }) {
-  return (
-    <div className="rounded-2xl bg-white/[0.03] border border-white/[0.07] p-3">
-      <div className="flex items-center justify-between text-ink-4">
-        <span className="text-accent-2">{icon}</span>
-        {delta && <span className="text-[10px] font-semibold text-emerald-400">{delta}</span>}
-      </div>
-      <div className="mt-2 font-brand text-[20px] font-extrabold tracking-tight text-ink">{value}</div>
-      <div className="text-[10.5px] text-ink-4 font-medium">{label}</div>
-    </div>
-  );
-}
-
-function Grad({ name, from, to }: { name: string; from: string; to: string }) {
-  return (
-    <li className="flex items-center justify-between gap-2">
-      <span className="text-[12px] text-ink-2 font-semibold truncate">{name}</span>
-      <span className="flex items-center gap-1">
-        <span className="belt w-9" style={{ background: from }} />
-        <ArrowRight size={10} className="text-ink-4" />
-        <span className="belt w-9" style={{ background: to }} />
-      </span>
-    </li>
   );
 }
